@@ -1,0 +1,220 @@
+{
+  "id": "numerique-responsable",
+  "name": "Numérique Responsable & Accessibilité",
+  "subtitle": "Éco-conception, ergonomie universelle et éthique du web",
+  "description": "Explorez les piliers de l'accessibilité (RGAA/WCAG) et de la sobriété numérique grâce au sabot adaptatif.",
+  "tokenLabel": "Jetons Focus",
+  "cards": [
+    {
+      "id": "nr-contrast",
+      "title": "Contraste & Lisibilité WCAG",
+      "category": "Accessibilité",
+      "suit": "coeur",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Un texte doit se détacher nettement de son fond pour rester lisible par tous, y compris en plein soleil ou en cas de déficience visuelle.",
+        "confirme": "La norme WCAG AA exige un ratio de contraste minimum de 4.5:1 pour le texte courant et 3:1 pour les grands titres ou composants d'interface.",
+        "expert": "Au-delà du ratio WCAG 2.1 (luminance relative L1/L2), pensez à la polarité adaptative et à l'algorithme APCA (WCAG 3) qui pondère la graisse et la taille de police."
+      },
+      "actionableTip": "Vérifiez toujours vos boutons et badges dorés sur fond sombre avec un ratio >= 4.5:1.",
+      "tags": ["WCAG", "Contraste", "UI"],
+      "bluff": {
+        "statement": "Selon WCAG 2.1 niveau AA, un ratio de contraste de 2.5:1 suffit pour un texte de 14 px s'il est en gras.",
+        "isTrue": false,
+        "subtleHint": "Le minimum légal pour du texte normal est plus exigeant que 3:1.",
+        "explanation": "Bluff ! Pour un texte normal (< 18 pt ou < 14 pt gras), WCAG AA impose au moins 4.5:1 (et 3:1 uniquement pour le grand texte)."
+      }
+    },
+    {
+      "id": "nr-keyboard",
+      "title": "Navigation 100 % Clavier",
+      "category": "Accessibilité",
+      "suit": "pique",
+      "rarity": "rare",
+      "tokenReward": 20,
+      "levels": {
+        "debutant": "Tout ce qui se clique à la souris doit aussi pouvoir être activé avec Tab, Entrée, Espace ou les flèches du clavier.",
+        "confirme": "Utilisez des éléments natifs (<button>, <a>) et un anneau de focus visible (:focus-visible) plutôt que des <div> cliquables sans tabindex.",
+        "expert": "Sur les widgets complexes (cartes retournables, grilles TCG), gérez l'ordre logique du DOM, évitez les pièges à focus et annoncez les changements d'état via aria-live."
+      },
+      "actionableTip": "Parcourez votre propre page avec la touche Tab uniquement avant chaque mise en production.",
+      "tags": ["Clavier", "RGAA", "Focus"],
+      "bluff": {
+        "statement": "Supprimer `outline: none` sans alternative visuelle améliore l'esthétique sans nuire à l'accessibilité si le hover existe.",
+        "isTrue": false,
+        "subtleHint": "Un utilisateur au clavier ne survole jamais avec un curseur.",
+        "explanation": "Bluff ! Sans focus visible, les utilisateurs au clavier naviguent à l'aveugle. Utilisez :focus-visible avec un contour contrasté."
+      }
+    },
+    {
+      "id": "nr-motion",
+      "title": "Mouvement Réduit & Confort",
+      "category": "Ergonomie",
+      "suit": "carreau",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Les animations rapides ou rotations 3D peuvent provoquer des vertiges ou de la fatigue visuelle chez certaines personnes.",
+        "confirme": "Respectez la requête média CSS `prefers-reduced-motion: reduce` et proposez un interrupteur explicite pour figer les transitions.",
+        "expert": "Remplacez les translations parallaxes et flips 3D par des fondus d'opacité courts (< 150 ms) ou des bascules instantanées lorsque reduced-motion est actif."
+      },
+      "actionableTip": "Offrez toujours un bouton « Mouvement réduit » directement accessible dans la barre d'outils.",
+      "tags": ["Ergonomie", "Vestibulaire", "CSS"],
+      "bluff": {
+        "statement": "La requête CSS `prefers-reduced-motion: reduce` permet de détecter le réglage système de l'utilisateur pour adoucir les animations.",
+        "isTrue": true,
+        "subtleHint": "C'est une media query standard supportée par tous les navigateurs modernes.",
+        "explanation": "Vérité ! Tous les OS modernes exposent ce réglage utilisateur directement exploitable en CSS et JS."
+      }
+    },
+    {
+      "id": "nr-sobriete",
+      "title": "Sobriété & Poids des Pages",
+      "category": "Éco-conception",
+      "suit": "trefle",
+      "rarity": "rare",
+      "tokenReward": 22,
+      "levels": {
+        "debutant": "Chaque mégaoctet inutile consommé sur le web sollicite des serveurs, des réseaux et la batterie de l'utilisateur.",
+        "confirme": "Limiter les bibliothèques tierces, compresser les médias et éviter les boucles de polling réduit l'empreinte carbone et accélère l'affichage.",
+        "expert": "Le référentiel RGESN recommande le chargement paresseux, la synthétisation audio/vectorielle légère et le calcul local plutôt que des appels réseau redondants."
+      },
+      "actionableTip": "Remplacez les gros fichiers audio ou vidéo décoratifs par du SVG ou de la Web Audio API légère.",
+      "tags": ["RGESN", "Performance", "Énergie"],
+      "bluff": {
+        "statement": "Envoyer automatiquement une vidéo HD en lecture infinie en arrière-plan n'a presque aucun impact si elle est mise en sourdine.",
+        "isTrue": false,
+        "subtleHint": "Le téléchargement et le décodage vidéo continuent même sans le son.",
+        "explanation": "Bluff ! Couper le son ne réduit pas le flux réseau ni le décodage GPU/CPU : c'est l'un des pires gouffres énergétiques du web."
+      }
+    },
+    {
+      "id": "nr-dark-patterns",
+      "title": "Zéro Dark Pattern",
+      "category": "Éthique UX",
+      "suit": "coeur",
+      "rarity": "epique",
+      "tokenReward": 30,
+      "levels": {
+        "debutant": "Une bonne interface guide honnêtement l'utilisateur sans le piéger par de faux comptes à rebours ou des boutons trompeurs.",
+        "confirme": "La transparence des choix (probabilités visibles, refus aussi simple que l'acceptation) renforce la confiance à long terme.",
+        "expert": "Le DSA européen et le RGPD sanctionnent les interfaces trompeuses (confirmshaming, pré-sélection cachée, friction asymétrique) au profit d'un design éthique mesurable."
+      },
+      "actionableTip": "Affichez toujours les probabilités réelles et la règle de fonctionnement avant toute action aléatoire.",
+      "tags": ["Éthique", "Confiance", "UX"],
+      "bluff": {
+        "statement": "Dans un jeu pédagogique, afficher un compteur de garantie (pity timer) transparent réduit la frustration sans créer d'addiction financière.",
+        "isTrue": true,
+        "subtleHint": "L'absence d'argent réel et la transparence changent la nature de la mécanique.",
+        "explanation": "Vérité ! La transparence des cotes + l'absence de monnaie réelle transforment le hasard en moteur de curiosité saine."
+      }
+    },
+    {
+      "id": "nr-aria",
+      "title": "Sémantique & Lecteurs d'Écran",
+      "category": "Accessibilité",
+      "suit": "pique",
+      "rarity": "epique",
+      "tokenReward": 32,
+      "levels": {
+        "debutant": "Un lecteur d'écran lit la structure de la page à voix haute : les titres, boutons et annonces doivent donc avoir un sens clair.",
+        "confirme": "Utilisez `aria-live='polite'` pour annoncer un tirage de carte ou un gain de jetons sans interrompre brutalement la lecture.",
+        "expert": "La première règle d'ARIA est de préférer la sémantique HTML native, puis d'enrichir uniquement les états dynamiques (`aria-pressed`, `aria-expanded`, `aria-describedby`)."
+      },
+      "actionableTip": "Ajoutez une région `aria-live` discrète pour annoncer chaque action dynamique importante.",
+      "tags": ["ARIA", "Lecteur d'écran", "HTML"],
+      "bluff": {
+        "statement": "Ajouter un maximum d'attributs `role` et `aria-*` sur chaque balise HTML est toujours meilleur que d'utiliser des balises natives.",
+        "isTrue": false,
+        "subtleHint": "La première règle d'ARIA est souvent mal comprise.",
+        "explanation": "Bluff ! La règle n°1 d'ARIA dit justement : n'utilisez pas ARIA si un élément HTML natif (<button>, <nav>, <main>) fournit déjà la sémantique."
+      }
+    },
+    {
+      "id": "nr-ai-explain",
+      "title": "IA Explicable & Frugale",
+      "category": "Éthique UX",
+      "suit": "carreau",
+      "rarity": "legendaire",
+      "tokenReward": 45,
+      "levels": {
+        "debutant": "Une IA utile explique pourquoi elle vous recommande un contenu plutôt que d'agir comme une boîte noire mystérieuse.",
+        "confirme": "Combiner des algorithmes locaux légers (bandits contextuels, suivi bayésien) avec des LLM en renfort économise énergie et latence.",
+        "expert": "L'IA hybride (BKT + UCB1 côté client, LLM optionnel à la demande) garantit confidentialité, réactivité < 5 ms et transparence totale des poids de décision."
+      },
+      "actionableTip": "Montrez toujours à l'utilisateur les critères qui motivent une recommandation IA.",
+      "tags": ["IA Frugalité", "Explicabilité", "UCB1"],
+      "bluff": {
+        "statement": "Un algorithme adaptatif local comme UCB1 ou le Bayesian Knowledge Tracing peut personnaliser un parcours sans envoyer de données personnelles vers un serveur.",
+        "isTrue": true,
+        "subtleHint": "Ces modèles mathématiques tournent en quelques microsecondes dans le navigateur.",
+        "explanation": "Vérité ! Le suivi bayésien et les bandits UCB1 fonctionnent 100 % côté client, en temps réel et en respectant la vie privée."
+      }
+    },
+    {
+      "id": "nr-responsive",
+      "title": "Ergonomie Multi-Écrans",
+      "category": "Ergonomie",
+      "suit": "trefle",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Une interface confortable s'adapte aussi bien au pouce sur smartphone qu'au grand écran d'ordinateur.",
+        "confirme": "Respectez une zone tactile minimale de 44×44 px sur les boutons et cartes interactives pour éviter les erreurs de clic.",
+        "expert": "Avec `clamp()`, CSS Grid auto-fit et `touch-action`, l'interface maintient une charge cognitive constante sans défilement horizontal jusqu'à 320 px."
+      },
+      "actionableTip": "Assurez une cible tactile d'au moins 44×44 px sur toutes vos cartes et mises.",
+      "tags": ["Responsive", "Tactile", "Ergonomie"],
+      "bluff": {
+        "statement": "La norme WCAG recommande une cible tactile confortable d'environ 44×44 CSS px (ou au moins 24×24 px minimum en WCAG 2.2).",
+        "isTrue": true,
+        "subtleHint": "WCAG 2.1 AAA cite 44×44 px et WCAG 2.2 AA a introduit 24×24 px.",
+        "explanation": "Vérité ! 44×44 px est la référence ergonomique idéale (Apple HIG / WCAG AAA), et 24×24 px le seuil minimal WCAG 2.2 AA."
+      }
+    },
+    {
+      "id": "nr-lowtech",
+      "title": "Mode Hors-Ligne & Résilience",
+      "category": "Éco-conception",
+      "suit": "trefle",
+      "rarity": "rare",
+      "tokenReward": 24,
+      "levels": {
+        "debutant": "Un service robuste continue d'aider l'utilisateur même lorsque sa connexion internet est lente ou coupée.",
+        "confirme": "Prévoir des solutions de repli locales garantit la continuité d'usage sur les réseaux contraints ou en mobilité.",
+        "expert": "L'architecture progressive-first sépare le moteur critique local des enrichissements cloud optionnels, assurant zéro blocage (graceful degradation)."
+      },
+      "actionableTip": "Ne bloquez jamais une fonctionnalité clé sur la disponibilité d'une API externe.",
+      "tags": ["Résilience", "Offline-First", "Sobriété"],
+      "bluff": {
+        "statement": "Une application web moderne doit obligatoirement appeler une API cloud à chaque clic pour offrir de la personnalisation.",
+        "isTrue": false,
+        "subtleHint": "Pensez à l'état local dans le navigateur.",
+        "explanation": "Bluff ! Une logique adaptative locale assure personnalisation instantanée et résilience hors-ligne sans latence ni coût serveur."
+      }
+    }
+  ],
+  "secretCard": {
+    "id": "cgi-1976-legend",
+    "title": "CGI 1976 — 50 ans d'All-In Humain",
+    "category": "Éthique UX",
+    "suit": "pique",
+    "rarity": "legendaire",
+    "tokenReward": 50,
+    "isEasterEgg": true,
+    "levels": {
+      "debutant": "Depuis 1976, CGI mise sur la durée, la qualité de service et l'engagement collectif : l'humain reste au cœur de la technologie.",
+      "confirme": "Célébrer 50 ans d'IT responsable, c'est unir excellence technique, accessibilité universelle et expérience utilisateur mémorable.",
+      "expert": "Carte Collector du Cinquantenaire (1976–2026) : preuve qu'un easter egg bien intégré récompense la curiosité tout en respectant l'ergonomie."
+    },
+    "actionableTip": "Bonus Défi CGI débloqué ! Utilisez la curiosité pour transformer chaque visiteur en acteur.",
+    "tags": ["CGI 50 ans", "Collector", "Easter Egg"],
+    "bluff": {
+      "statement": "CGI a été fondée en 1976 et célèbre 50 années d'histoire en 2026 avec une culture d'actionnaire-propriétaire.",
+      "isTrue": true,
+      "subtleHint": "Relisez l'énoncé du défi CGI !",
+      "explanation": "Vérité ! Fondée en 1976, CGI souligne effectivement ses 50 années en affaires et sa culture d'actionnaire-propriétaire."
+    }
+  }
+}

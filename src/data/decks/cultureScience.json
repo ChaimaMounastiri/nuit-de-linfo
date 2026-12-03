@@ -1,0 +1,135 @@
+{
+  "id": "culture-ia-proba",
+  "name": "IA, Probabilités & Esprit Critique",
+  "subtitle": "Détourner le hasard du casino pour démystifier les algorithmes",
+  "description": "Idéal pour comprendre les biais statistiques, les bandits manchots et l'intelligence artificielle.",
+  "tokenLabel": "Jetons Probabilité",
+  "cards": [
+    {
+      "id": "ia-gambler",
+      "title": "Illusion du Joueur (Gambler's Fallacy)",
+      "category": "Probabilités",
+      "suit": "coeur",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Une pièce équilibrée n'a pas de mémoire : après 5 piles d'affilée, face reste toujours à 50 %.",
+        "confirme": "Pour des tirages indépendants (IID), l'historique passé n'influe jamais sur la probabilité du tirage suivant.",
+        "expert": "Attention à bien distinguer tirages indépendants (roulette) et tirages sans remise (sabot de cartes ou Pity Timer), où la distribution conditionnelle change !"
+      },
+      "actionableTip": "Demandez-vous toujours si les événements sont indépendants ou liés par un sabot fini.",
+      "tags": ["Hasard", "Biais", "Stats"],
+      "bluff": {
+        "statement": "À une roulette parfaitement équilibrée, après 8 rouges d'affilée, le noir devient statistiquement plus probable au coup suivant.",
+        "isTrue": false,
+        "subtleHint": "La bille ne se souvient pas du tour précédent.",
+        "explanation": "Bluff ! Chaque lancer est indépendant : c'est exactement l'erreur du parieur (Gambler's Fallacy)."
+      }
+    },
+    {
+      "id": "ia-ucb1",
+      "title": "Bandits Manchots & UCB1",
+      "category": "Algorithmes IA",
+      "suit": "carreau",
+      "rarity": "epique",
+      "tokenReward": 32,
+      "levels": {
+        "debutant": "Comment choisir entre explorer de nouvelles options et exploiter ce qui marche déjà ? C'est le dilemme du bandit manchot !",
+        "confirme": "L'algorithme UCB1 (Upper Confidence Bound) ajoute un bonus d'exploration aux options peu testées, qui décroît avec le nombre d'essais.",
+        "expert": "En apprentissage par renforcement, UCB1 atteint un regret logarithmique O(ln T) en équilibrant moyenne empirique et borne supérieure de confiance."
+      },
+      "actionableTip": "Observez le panneau Transparence IA à droite : il utilise UCB1 pour doser nouveauté et révision.",
+      "tags": ["UCB1", "Exploration", "IA"],
+      "bluff": {
+        "statement": "Dans ce module même, l'IA utilise un compromis exploration/exploitation pour éviter de vous montrer toujours les mêmes cartes.",
+        "isTrue": true,
+        "subtleHint": "Vérifiez la colonne de droite « Transparence IA ».",
+        "explanation": "Vérité ! L'algorithme UCB1 augmente le poids des catégories peu explorées tout en ciblant vos lacunes."
+      }
+    },
+    {
+      "id": "ia-bkt",
+      "title": "Suivi Bayésien (BKT)",
+      "category": "Algorithmes IA",
+      "suit": "pique",
+      "rarity": "rare",
+      "tokenReward": 24,
+      "levels": {
+        "debutant": "À chaque réponse, l'IA met à jour son estimation de ce que vous maîtrisez déjà, sans vous juger définitivement sur une erreur.",
+        "confirme": "Le Bayesian Knowledge Tracing modélise l'état de maîtrise caché avec des probabilités d'étourderie (slip), de chance (guess) et d'apprentissage.",
+        "expert": "Un modèle de Markov caché à deux états (Maîtrisé / Non-maîtrisé) permet une adaptation pédagogique continue en O(1) par observation."
+      },
+      "actionableTip": "Même un bluff manqué augmente légèrement votre score BKT grâce au retour explicatif.",
+      "tags": ["Bayes", "EdTech", "Adaptation"],
+      "bluff": {
+        "statement": "Le Bayesian Knowledge Tracing suppose qu'un élève qui se trompe une fois a forcément 0 % de maîtrise.",
+        "isTrue": false,
+        "subtleHint": "Le paramètre `pSlip` modélise justement la faute d'inattention.",
+        "explanation": "Bluff ! BKT intègre la probabilité d'étourderie (`slip`) et de réponse au hasard (`guess`)."
+      }
+    },
+    {
+      "id": "ia-calibration",
+      "title": "Calibration de Confiance",
+      "category": "Esprit Critique",
+      "suit": "trefle",
+      "rarity": "rare",
+      "tokenReward": 22,
+      "levels": {
+        "debutant": "Savoir quand on est sûr et quand on doute est une compétence clé : c'est à cela que sert la mise en jetons !",
+        "confirme": "Miser peu quand on doute et beaucoup quand on a vérifié les faits entraîne la métacognition (score de Brier).",
+        "expert": "Une bonne calibration minimise la surconfiance : vos paris à 80 % de confiance devraient réussir environ 80 % du temps."
+      },
+      "actionableTip": "Utilisez la mise « Prudent » quand un énoncé vous semble ambigu, et gardez le « All-In » pour vos certitudes.",
+      "tags": ["Métacognition", "Pari", "Logique"],
+      "bluff": {
+        "statement": "Miser « All-In » systématiquement sur chaque question est toujours la meilleure stratégie d'espérance mathématique, même quand on devine au hasard.",
+        "isTrue": false,
+        "subtleHint": "Pensez au risque de ruine (banqueroute de jetons).",
+        "explanation": "Bluff ! Miser tout son capital sur un événement à 50 % mène rapidement à zéro jeton : le critère de Kelly proportionne la mise à l'avantage réel."
+      }
+    },
+    {
+      "id": "ia-hallucination",
+      "title": "Détecter les Hallucinations IA",
+      "category": "Esprit Critique",
+      "suit": "coeur",
+      "rarity": "legendaire",
+      "tokenReward": 45,
+      "levels": {
+        "debutant": "Une IA générative peut inventer avec beaucoup d'assurance un chiffre ou une citation fausse : c'est son plus grand bluff !",
+        "confirme": "Les LLM prédisent le jeton le plus plausible statistiquement, pas la vérité factuelle : croisez toujours les sources et ordres de grandeur.",
+        "expert": "Le mode « Bluff du Croupier » entraîne votre réflexe de fact-checking face à des affirmations syntaxiquement fluides mais factuellement altérées."
+      },
+      "actionableTip": "Face à un texte fluide et assuré, vérifiez toujours au moins un chiffre clé ou une source.",
+      "tags": ["LLM", "Fact-Checking", "Bluff"],
+      "bluff": {
+        "statement": "Un modèle de langage vérifie automatiquement chaque fait dans une base de vérité avant de rédiger un mot.",
+        "isTrue": false,
+        "subtleHint": "Comment fonctionne la génération auto-régressive mot par mot ?",
+        "explanation": "Bluff ! Sans recherche externe (RAG/outils), un LLM prédit des jetons probables, d'où les hallucinations plausibles."
+      }
+    },
+    {
+      "id": "ia-esperance",
+      "title": "Espérance & Pity Timer",
+      "category": "Probabilités",
+      "suit": "carreau",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Un compteur de garantie (pity timer) vous assure qu'après plusieurs tirages simples, une carte rare finira par sortir.",
+        "confirme": "Contrairement au hasard pur sans mémoire, un pity timer borne la variance négative et élimine la frustration des longues séries vides.",
+        "expert": "En game design responsable, la distribution tronquée garantit une borne supérieure sur le nombre de tirages avant récompense."
+      },
+      "actionableTip": "Surveillez la jauge « Compteur de Sabot » : au 6e tirage sans haute rareté, l'IA force une Épique ou Légendaire.",
+      "tags": ["Espérance", "Game Design", "Équité"],
+      "bluff": {
+        "statement": "Un pity timer garantit qu'une récompense rare finit par tomber dans un nombre fini de tirages.",
+        "isTrue": true,
+        "subtleHint": "C'est précisément le but d'une borne de garantie.",
+        "explanation": "Vérité ! C'est un mécanisme d'équité qui plafonne la malchance."
+      }
+    }
+  ]
+}

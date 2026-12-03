@@ -1,0 +1,135 @@
+{
+  "id": "ocean-climat",
+  "name": "Océan, Climat & Biodiversité",
+  "subtitle": "Comprendre les grands équilibres marins et climatiques",
+  "description": "Un sabot pédagogique prêt à intégrer dans tout projet Nuit de l'Info autour de l'océan et de l'écologie.",
+  "tokenLabel": "Jetons Courants",
+  "cards": [
+    {
+      "id": "oc-phytoplancton",
+      "title": "Le Poumon Phytoplancton",
+      "category": "Écosystèmes",
+      "suit": "trefle",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "Des micro-organismes invisibles dans l'océan produisent une grande part de l'oxygène que nous respirons.",
+        "confirme": "Le phytoplancton réalise la photosynthèse marine, générant environ 50 % du dioxygène terrestre et formant la base des réseaux trophiques.",
+        "expert": "Via la pompe biologique de carbone, le phytoplancton exporte chaque année plusieurs gigatonnes de carbone organique vers l'océan profond."
+      },
+      "actionableTip": "Protéger les zones côtières contre les rejets azotés préserve l'équilibre du phytoplancton.",
+      "tags": ["Océan", "Oxygène", "Carbone"],
+      "bluff": {
+        "statement": "Les forêts tropicales produisent environ 95 % de l'oxygène de la planète, loin devant les océans.",
+        "isTrue": false,
+        "subtleHint": "Le rôle des micro-algues marines est souvent sous-estimé.",
+        "explanation": "Bluff ! Les océans (principalement le phytoplancton) produisent environ la moitié de l'oxygène mondial."
+      }
+    },
+    {
+      "id": "oc-acidification",
+      "title": "Acidification des Océans",
+      "category": "Climat",
+      "suit": "carreau",
+      "rarity": "rare",
+      "tokenReward": 22,
+      "levels": {
+        "debutant": "Quand l'océan absorbe trop de CO2, son eau devient légèrement plus acide, ce qui fragilise les coquillages et coraux.",
+        "confirme": "La dissolution du CO2 forme de l'acide carbonique, abaissant le pH moyen de surface d'environ 0,1 unité depuis l'ère préindustrielle (+26 % d'acidité).",
+        "expert": "La baisse de l'état de saturation en aragonite (Ω_arag) réduit la calcification des ptéropodes, bivalves et récifs coralliens tropicaux."
+      },
+      "actionableTip": "Réduire les émissions de CO2 à la source reste l'unique levier durable contre l'acidification.",
+      "tags": ["pH", "CO2", "Coraux"],
+      "bluff": {
+        "statement": "Comme l'échelle de pH est logarithmique, une baisse de 0,1 unité correspond à une hausse d'acidité d'environ 26 %.",
+        "isTrue": true,
+        "subtleHint": "En base 10, 10^0.1 vaut environ 1,259.",
+        "explanation": "Vérité ! L'échelle logarithmique rend de petits écarts de pH chimiquement majeurs pour les organismes calcifiants."
+      }
+    },
+    {
+      "id": "oc-thermohaline",
+      "title": "Circulation Thermohaline",
+      "category": "Courants",
+      "suit": "pique",
+      "rarity": "epique",
+      "tokenReward": 32,
+      "levels": {
+        "debutant": "De gigantesques courants marins profonds jouent le rôle de tapis roulant thermique autour du globe.",
+        "confirme": "Mue par les différences de température et de salinité, l'AMOC redistribue la chaleur des tropiques vers l'Atlantique Nord.",
+        "expert": "La fonte des glaces du Groenland apporte de l'eau douce qui diminue la densité de surface, risquant d'affaiblir le plongement profond."
+      },
+      "actionableTip": "Suivez les indicateurs d'anomalies thermiques océaniques plutôt que la seule température de l'air.",
+      "tags": ["AMOC", "Salinité", "Climat"],
+      "bluff": {
+        "statement": "La circulation thermohaline dépend uniquement de la force des vents de surface.",
+        "isTrue": false,
+        "subtleHint": "Regardez l'étymologie : thermo (chaleur) et haline (sel).",
+        "explanation": "Bluff ! Elle est pilotée par la densité de l'eau, donc par la température et la salinité, pas seulement par les vents."
+      }
+    },
+    {
+      "id": "oc-herbiers",
+      "title": "Carbone Bleu & Posidonie",
+      "category": "Écosystèmes",
+      "suit": "coeur",
+      "rarity": "rare",
+      "tokenReward": 20,
+      "levels": {
+        "debutant": "Les prairies sous-marines comme la posidonie stockent du carbone et servent de nurserie aux poissons.",
+        "confirme": "Les herbiers marins, mangroves et marais salés captent le carbone jusqu'à plusieurs fois plus vite par hectare que certaines forêts terrestres.",
+        "expert": "Les mattes de Posidonia oceanica séquestrent du carbone organique dans les sédiments anoxiques sur des échelles millénaires."
+      },
+      "actionableTip": "Ancrer son bateau sur zones sableuses évite de détruire des herbiers centenaires.",
+      "tags": ["Carbone Bleu", "Méditerranée", "Biodiversité"],
+      "bluff": {
+        "statement": "La posidonie est une plante à fleurs marine, et non une algue.",
+        "isTrue": true,
+        "subtleHint": "Elle possède racines, rhizomes, feuilles et même des fruits.",
+        "explanation": "Vérité ! Posidonia oceanica est une plante angiosperme marine endémique de Méditerranée."
+      }
+    },
+    {
+      "id": "oc-albedo",
+      "title": "Effet Albédo des Banquises",
+      "category": "Climat",
+      "suit": "carreau",
+      "rarity": "commune",
+      "tokenReward": 15,
+      "levels": {
+        "debutant": "La glace blanche agit comme un miroir face au soleil, alors que l'océan sombre absorbe la chaleur.",
+        "confirme": "La neige fraîche réfléchit ~80 % du rayonnement solaire contre ~6 à 10 % pour l'eau libre, créant une boucle de rétroaction amplificatrice.",
+        "expert": "L'amplification arctique entraîne un réchauffement régional 3 à 4 fois supérieur à la moyenne planétaire selon les réanalyses récentes."
+      },
+      "actionableTip": "Comprenez les boucles de rétroaction pour distinguer cause initiale et accélérateur climatique.",
+      "tags": ["Albédo", "Arctique", "Physique"],
+      "bluff": {
+        "statement": "Quand la banquise fond, l'eau sombre exposée réfléchit encore plus la lumière du soleil que la glace.",
+        "isTrue": false,
+        "subtleHint": "Comparez un t-shirt blanc et un t-shirt noir en plein été.",
+        "explanation": "Bluff ! L'eau sombre absorbe ~90 % du rayonnement solaire, accélérant encore le réchauffement."
+      }
+    },
+    {
+      "id": "oc-abysses",
+      "title": "Biodiversité des Abysses",
+      "category": "Écosystèmes",
+      "suit": "pique",
+      "rarity": "legendaire",
+      "tokenReward": 45,
+      "levels": {
+        "debutant": "Au fond des océans, sans lumière solaire, la vie prospère autour de sources chaudes et grâce à la bioluminescence.",
+        "confirme": "Les écosystèmes chimiosynthétiques utilisent le sulfure d'hydrogène ou le méthane plutôt que la lumière solaire pour produire de la biomasse.",
+        "expert": "L'extraction minière en eaux profondes menace des champs de nodules polymétalliques dont le temps de récupération dépasse des milliers d'années."
+      },
+      "actionableTip": "Soutenez le moratoire scientifique sur l'exploitation minière des grands fonds.",
+      "tags": ["Abysses", "Chimiosynthèse", "Légendaire"],
+      "bluff": {
+        "statement": "Aucune chaîne alimentaire marine ne peut exister sans énergie solaire directe ou indirecte : les cheminées hydrothermales utilisent la chimiosynthèse.",
+        "isTrue": true,
+        "subtleHint": "Les bactéries oxydent des composés minéraux comme H2S.",
+        "explanation": "Vérité ! Les sources hydrothermales abritent des écosystèmes autonomes fondés sur la chimiosynthèse bactérienne."
+      }
+    }
+  ]
+}
