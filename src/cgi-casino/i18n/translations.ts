@@ -8,6 +8,9 @@ export const TRANSLATIONS: Record<
       cards: string;
       roulette: string;
       leaderboard: string;
+      challenges: string;
+      stats: string;
+      settings: string;
       assistant: string;
       collection: string;
       page404: string;
@@ -77,10 +80,13 @@ export const TRANSLATIONS: Record<
 > = {
   fr: {
     nav: {
-      profile: 'Profil & Progression',
+      profile: 'Mon Profil',
       cards: 'Cartes Mystères',
-      roulette: 'Roulette Intelligente',
-      leaderboard: 'Classement & Défis',
+      roulette: 'Roulette',
+      leaderboard: 'Classement',
+      challenges: 'Défis',
+      stats: 'Statistiques',
+      settings: 'Paramètres',
       assistant: 'Assistant IA',
       collection: 'Mon Deck & Synergies',
       page404: 'Page 404 Casino',
@@ -149,10 +155,13 @@ export const TRANSLATIONS: Record<
   },
   en: {
     nav: {
-      profile: 'Profile & Progress',
+      profile: 'My Profile',
       cards: 'Mystery Cards',
-      roulette: 'Smart Roulette',
-      leaderboard: 'Leaderboard & Quests',
+      roulette: 'Roulette',
+      leaderboard: 'Leaderboard',
+      challenges: 'Challenges',
+      stats: 'Statistics',
+      settings: 'Settings',
       assistant: 'AI Assistant',
       collection: 'My Deck & Synergies',
       page404: 'Casino 404 Page',
@@ -221,10 +230,13 @@ export const TRANSLATIONS: Record<
   },
   es: {
     nav: {
-      profile: 'Perfil y Progreso',
+      profile: 'Mi Perfil',
       cards: 'Cartas Misteriosas',
-      roulette: 'Ruleta Inteligente',
-      leaderboard: 'Clasificación y Retos',
+      roulette: 'Ruleta',
+      leaderboard: 'Clasificación',
+      challenges: 'Retos',
+      stats: 'Estadísticas',
+      settings: 'Ajustes',
       assistant: 'Asistente IA',
       collection: 'Mi Mazo y Sinergias',
       page404: 'Página 404 Casino',

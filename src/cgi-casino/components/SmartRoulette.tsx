@@ -1,75 +1,151 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Dices, History, Sparkles, Trophy } from 'lucide-react';
-import { LanguageCode, TRANSLATIONS } from '../i18n/translations';
+import { Award, Box, Info, Sparkles, Trophy, Zap } from 'lucide-react';
+import { LanguageCode } from '../i18n/translations';
 import { DeckPack, SpinHistoryEntry, UserProfile } from '../types';
 
 export interface WheelSlice {
   id: string;
   label: string;
   shortLabel: string;
+  icon: string;
   probability: number; // Somme = 100
   color: string;
   tokensDelta: number;
   xpDelta: number;
+  chestDelta?: number;
+  spinsDelta?: number;
+  badgeDelta?: number;
   challengePrompt?: string;
 }
 
 const WHEEL_SLICES: WheelSlice[] = [
   {
-    id: 'focus-25',
-    label: '+25 Jetons & +20 XP',
-    shortLabel: '+25 Jetons',
-    probability: 26,
-    color: '#2563eb',
-    tokensDelta: 25,
-    xpDelta: 20,
+    id: 'chest',
+    label: 'Coffre Mystère',
+    shortLabel: 'COFFRE',
+    icon: '🧰',
+    probability: 8,
+    color: '#c026d3',
+    tokensDelta: 40,
+    xpDelta: 60,
+    chestDelta: 1,
+    challengePrompt: 'Un Coffre Mystère a été ajouté à votre onglet COFFRE !',
   },
   {
-    id: 'xp-boost',
-    label: 'Boost Savoir (+45 XP)',
-    shortLabel: '+45 XP',
-    probability: 22,
-    color: '#7c3aed',
-    tokensDelta: 10,
+    id: 'badge-ia',
+    label: 'Badge Roulette IA',
+    shortLabel: 'BADGE',
+    icon: '🏅',
+    probability: 7,
+    color: '#3b0764',
+    tokensDelta: 35,
+    xpDelta: 75,
+    badgeDelta: 1,
+  },
+  {
+    id: 'tokens-200',
+    label: '+200 Jetons Bonus',
+    shortLabel: '200 JETONS',
+    icon: '🎁',
+    probability: 8,
+    color: '#5b21b6',
+    tokensDelta: 200,
+    xpDelta: 40,
+  },
+  {
+    id: 'spins-5',
+    label: '+2 Tours Bonus',
+    shortLabel: '+2 TOURS',
+    icon: '🎰',
+    probability: 10,
+    color: '#d946ef',
+    tokensDelta: 20,
+    xpDelta: 30,
+    spinsDelta: 2,
+  },
+  {
+    id: 'xp-100',
+    label: '+100 XP Savoir',
+    shortLabel: '+100 XP',
+    icon: '⚡',
+    probability: 11,
+    color: '#4c1d95',
+    tokensDelta: 25,
+    xpDelta: 100,
+  },
+  {
+    id: 'defi-ia',
+    label: 'Défi IA Éclair',
+    shortLabel: 'DÉFI IA',
+    icon: '🎯',
+    probability: 10,
+    color: '#a855f7',
+    tokensDelta: 60,
+    xpDelta: 85,
+    challengePrompt: 'Relevez un duel Bluff dans Cartes Mystères pour doubler vos XP !',
+  },
+  {
+    id: 'tokens-100',
+    label: '+100 Jetons Bonus',
+    shortLabel: '100 JETONS',
+    icon: '🎁',
+    probability: 11,
+    color: '#3b0764',
+    tokensDelta: 100,
+    xpDelta: 35,
+  },
+  {
+    id: 'xp-50',
+    label: '+50 XP Focus',
+    shortLabel: '+50 XP',
+    icon: '✨',
+    probability: 11,
+    color: '#6d28d9',
+    tokensDelta: 30,
+    xpDelta: 50,
+  },
+  {
+    id: 'respin',
+    label: 'Relance Gratuite',
+    shortLabel: 'RELANCE',
+    icon: '🔄',
+    probability: 8,
+    color: '#c026d3',
+    tokensDelta: 15,
+    xpDelta: 25,
+    spinsDelta: 1,
+  },
+  {
+    id: 'tokens-150',
+    label: '+150 Jetons Or',
+    shortLabel: '150 JETONS',
+    icon: '🪙',
+    probability: 7,
+    color: '#4c1d95',
+    tokensDelta: 150,
     xpDelta: 45,
   },
   {
-    id: 'ai-challenge',
-    label: 'Défi IA Éclair (+35 Jetons / +40 XP)',
-    shortLabel: 'Défi IA',
-    probability: 18,
-    color: '#059669',
-    tokensDelta: 35,
-    xpDelta: 40,
-    challengePrompt: 'Relevez un duel Bluff sur votre catégorie la moins maîtrisée !',
+    id: 'tokens-300',
+    label: '+300 Jetons Master',
+    shortLabel: '300 JETONS',
+    icon: '💰',
+    probability: 5,
+    color: '#9333ea',
+    tokensDelta: 300,
+    xpDelta: 90,
   },
   {
-    id: 'lucky-15',
-    label: 'Coup de Pouce (+15 Jetons / +15 XP)',
-    shortLabel: '+15 Jetons',
-    probability: 16,
+    id: 'jackpot-500',
+    label: 'JACKPOT +500 Jetons',
+    shortLabel: '500 JETONS',
+    icon: '👑',
+    probability: 4,
     color: '#db2777',
-    tokensDelta: 15,
-    xpDelta: 15,
-  },
-  {
-    id: 'double-synergy',
-    label: 'Trésor Stratège (+50 Jetons / +55 XP)',
-    shortLabel: '+50 Jetons',
-    probability: 10,
-    color: '#d97706',
-    tokensDelta: 50,
-    xpDelta: 55,
-  },
-  {
-    id: 'jackpot-ux',
-    label: 'JACKPOT All-In (+90 Jetons / +100 XP)',
-    shortLabel: 'JACKPOT',
-    probability: 8,
-    color: '#eab308',
-    tokensDelta: 90,
-    xpDelta: 100,
+    tokensDelta: 500,
+    xpDelta: 180,
+    badgeDelta: 1,
   },
 ];
 
@@ -88,34 +164,42 @@ export const SmartRoulette: React.FC<SmartRouletteProps> = ({
   profile,
   reducedMotion,
   spinHistory,
-  language,
   onSpinResult,
   onOpenCards,
 }) => {
-  const t = TRANSLATIONS[language].roulette;
+  const [subTab, setSubTab] = useState<'wheel' | 'chest'>('wheel');
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [turboMode, setTurboMode] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(false);
+  const [bonusSpins, setBonusSpins] = useState(3);
+  const [chestsCount, setChestsCount] = useState(1);
+  const [wheelMedals, setWheelMedals] = useState(5);
   const [lastWon, setLastWon] = useState<WheelSlice | null>(null);
+  const [chestOpenedReward, setChestOpenedReward] = useState<string | null>(null);
+  const [showBadgeInfo, setShowBadgeInfo] = useState(false);
+  const autoTimerRef = useRef<number | null>(null);
 
-  // Recommandation IA basée sur le profil BKT actuel
   const aiRecommendedSlice = useMemo(() => {
     const weakest = Object.values(profile.categoryMastery).sort((a, b) => a.mastery - b.mastery)[0];
-    if (profile.tokens < 40) return WHEEL_SLICES[4]; // Trésor Stratège
-    if (weakest && weakest.mastery < 0.45) return WHEEL_SLICES[2]; // Défi IA Éclair
-    return WHEEL_SLICES[1]; // Boost Savoir
+    if (profile.tokens < 150) return WHEEL_SLICES[6];
+    if (weakest && weakest.mastery < 0.45) return WHEEL_SLICES[5];
+    return WHEEL_SLICES[0];
   }, [profile.categoryMastery, profile.tokens]);
 
-  // Géométrie des parts proportionnelles aux probabilités
+  // 12 parts visuelles régulières (30° chacune) pour un rendu symétrique fidèle à la maquette,
+  // tout en utilisant les vraies probabilités pondérées lors du tirage aléatoire !
+  const sliceCount = WHEEL_SLICES.length;
+  const sweepDeg = 360 / sliceCount;
+
   const segments = useMemo(() => {
-    let currentAngle = 0;
-    return WHEEL_SLICES.map((slice) => {
-      const sweep = (slice.probability / 100) * 360;
-      const startAngle = currentAngle;
-      const endAngle = currentAngle + sweep;
-      currentAngle = endAngle;
-      return { slice, startAngle, endAngle, midAngle: startAngle + sweep / 2 };
+    return WHEEL_SLICES.map((slice, idx) => {
+      const startAngle = idx * sweepDeg - sweepDeg / 2;
+      const endAngle = startAngle + sweepDeg;
+      const midAngle = idx * sweepDeg;
+      return { slice, startAngle, endAngle, midAngle };
     });
-  }, []);
+  }, [sweepDeg]);
 
   const polarToCartesian = (cx: number, cy: number, r: number, angleDeg: number) => {
     const rad = ((angleDeg - 90) * Math.PI) / 180;
@@ -125,16 +209,17 @@ export const SmartRoulette: React.FC<SmartRouletteProps> = ({
   const describeArc = (cx: number, cy: number, r: number, startAngle: number, endAngle: number) => {
     const start = polarToCartesian(cx, cy, r, endAngle);
     const end = polarToCartesian(cx, cy, r, startAngle);
-    const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
-    return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
+    return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 0 0 ${end.x} ${end.y} Z`;
   };
 
-  const handleSpin = () => {
+  const triggerSpin = () => {
     if (isSpinning) return;
     setIsSpinning(true);
+    setBonusSpins((s) => Math.max(0, s - 1));
 
-    // Tirage pondéré réel selon les probabilités affichées
-    let roll = Math.random() * 100;
+    // Tirage pondéré selon la probabilité réelle de chaque lot
+    const totalProb = WHEEL_SLICES.reduce((sum, s) => sum + s.probability, 0);
+    let roll = Math.random() * totalProb;
     let picked = segments[segments.length - 1];
     for (const seg of segments) {
       roll -= seg.slice.probability;
@@ -144,217 +229,375 @@ export const SmartRoulette: React.FC<SmartRouletteProps> = ({
       }
     }
 
-    // Calcul de l'angle cible pour aligner midAngle sous la flèche du haut (0 deg)
     const targetMod = (360 - picked.midAngle) % 360;
-    const baseTurns = reducedMotion ? 0 : 360 * 5;
-    const nextRotation = rotation - (rotation % 360) + baseTurns + targetMod;
-
+    const turns = reducedMotion ? 0 : turboMode ? 360 * 2 : 360 * 5;
+    const nextRotation = rotation - (rotation % 360) + turns + targetMod;
     setRotation(nextRotation);
 
-    const delay = reducedMotion ? 120 : 2500;
-    setTimeout(() => {
+    const spinMs = reducedMotion ? 80 : turboMode ? 550 : 2500;
+    window.setTimeout(() => {
       setIsSpinning(false);
       setLastWon(picked.slice);
+      if (picked.slice.chestDelta) {
+        setChestsCount((c) => c + picked.slice.chestDelta!);
+      }
+      if (picked.slice.spinsDelta) {
+        setBonusSpins((s) => s + picked.slice.spinsDelta!);
+      }
+      if (picked.slice.badgeDelta) {
+        setWheelMedals((m) => Math.min(8, m + picked.slice.badgeDelta!));
+      }
       onSpinResult(picked.slice);
-    }, delay);
+    }, spinMs);
+  };
+
+  // Gestion Auto Spin propre
+  useEffect(() => {
+    if (!autoSpin || isSpinning || subTab !== 'wheel') return;
+    autoTimerRef.current = window.setTimeout(() => {
+      triggerSpin();
+    }, 850);
+    return () => {
+      if (autoTimerRef.current) window.clearTimeout(autoTimerRef.current);
+    };
+  });
+
+  const handleOpenChest = () => {
+    if (chestsCount <= 0) return;
+    setChestsCount((c) => c - 1);
+    const chestSlice: WheelSlice = {
+      id: 'chest-open',
+      label: 'Coffre Ouvert (+180 Jetons & +120 XP)',
+      shortLabel: 'COFFRE OUVERT',
+      icon: '✨',
+      probability: 100,
+      color: '#ec4899',
+      tokensDelta: 180,
+      xpDelta: 120,
+      badgeDelta: 1,
+    };
+    setWheelMedals((m) => Math.min(8, m + 1));
+    setChestOpenedReward('Trésor découvert : +180 Jetons de Savoir, +120 XP & +1 Médaille Roulette !');
+    onSpinResult(chestSlice);
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.35rem' }}>
-      <div className="dealer-banner" role="status">
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {/* Bandeau conseil IA discret */}
+      <div className="dealer-banner" role="status" style={{ marginBottom: 0 }}>
         <div className="dealer-avatar-badge" aria-hidden="true">
           🎯
         </div>
-        <div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--accent-gold)', fontWeight: 800 }}>
-            {t.aiAdviceLabel}
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: '0.78rem', color: '#f9a8d4', fontWeight: 800 }}>
+            Croupier IA • Recommandation personnalisée (0 € réel)
           </div>
-          <div style={{ fontSize: '0.92rem' }}>
-            Case cible idéale pour votre profil : <strong>{aiRecommendedSlice.label}</strong> (
-            {aiRecommendedSlice.probability}% de chance).
+          <div style={{ fontSize: '0.88rem' }}>
+            Lot idéal pour votre profil : <strong>{aiRecommendedSlice.label}</strong> (
+            {aiRecommendedSlice.probability}% de chance) — vos gains alimentent directement vos{' '}
+            {pack.tokenLabel} et XP.
           </div>
         </div>
       </div>
 
-      <div className="ergo-two-col">
-        {/* Roue SVG interactive */}
-        <section className="ergo-surface-card" style={{ textAlign: 'center' }} aria-label={t.title}>
-          <h3 style={{ margin: '0 0 0.25rem' }}>{t.title}</h3>
-          <p style={{ margin: '0 0 1rem', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-            {t.subtitle}
-          </p>
+      {/* Grille 3 Colonnes exacte : Prize List | Wonder Wheel / Chest | Results + Badges */}
+      <div className="wonder-grid">
+        {/* COLONNE GAUCHE : PRIZE LIST */}
+        <aside className="wonder-side-card" aria-label="Liste des lots de la roulette">
+          <h3 className="wonder-side-title">
+            <span>Liste des lots</span>
+            <span style={{ color: '#f472b6' }}>Proba %</span>
+          </h3>
+          <ul className="wonder-prize-list">
+            {WHEEL_SLICES.map((s) => (
+              <li key={s.id} className="wonder-prize-row">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{ fontSize: '1.05rem' }} aria-hidden="true">
+                    {s.icon}
+                  </span>
+                  <span>{s.label}</span>
+                </span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: '#c4b5fd', fontSize: '0.74rem' }}>
+                  {s.probability}%
+                </span>
+              </li>
+            ))}
+          </ul>
+        </aside>
 
-          <div className="roulette-stage">
-            <div className="roulette-pointer" aria-hidden="true">
-              ▼
-            </div>
-            <motion.svg
-              width="300"
-              height="300"
-              viewBox="0 0 300 300"
-              animate={{ rotate: rotation }}
-              transition={
-                reducedMotion
-                  ? { duration: 0.05 }
-                  : { duration: 2.4, ease: [0.15, 0.85, 0.25, 1] }
-              }
-              role="img"
-              aria-label="Roue de la roulette intelligente avec probabilités pondérées"
+        {/* COLONNE CENTRALE : WONDER WHEEL / COFFRE */}
+        <section className="wonder-center-stage" aria-label="Roue Merveille et Coffres">
+          <div className="wonder-mode-tabs" role="tablist" aria-label="Mode Roulette ou Coffre">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={subTab === 'wheel'}
+              className="wonder-mode-tab"
+              onClick={() => setSubTab('wheel')}
             >
-              {segments.map(({ slice, startAngle, endAngle, midAngle }) => {
-                const labelPos = polarToCartesian(150, 150, 96, midAngle);
-                return (
-                  <g key={slice.id}>
-                    <path
-                      d={describeArc(150, 150, 142, startAngle, endAngle)}
-                      fill={slice.color}
-                      stroke="#ffffff"
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={labelPos.x}
-                      y={labelPos.y}
-                      fill="#ffffff"
-                      fontSize="11"
-                      fontWeight="800"
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      transform={`rotate(${midAngle}, ${labelPos.x}, ${labelPos.y})`}
-                    >
-                      {slice.shortLabel}
-                    </text>
-                  </g>
-                );
-              })}
-              <circle cx="150" cy="150" r="32" fill="#0f172a" stroke="#facc15" strokeWidth="3" />
-              <text
-                x="150"
-                y="151"
-                fill="#facc15"
-                fontSize="12"
-                fontWeight="900"
-                textAnchor="middle"
-                dominantBaseline="middle"
-              >
-                SPIN
-              </text>
-            </motion.svg>
+              <Sparkles size={15} aria-hidden="true" />
+              <span>WONDER WHEEL</span>
+              <span className="wonder-tab-count">{Math.max(1, bonusSpins)}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={subTab === 'chest'}
+              className="wonder-mode-tab"
+              onClick={() => setSubTab('chest')}
+            >
+              <Box size={15} aria-hidden="true" />
+              <span>COFFRE</span>
+              <span className="wonder-tab-count">{chestsCount}</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            className="btn-primary"
-            style={{ marginTop: '1rem', minWidth: '220px' }}
-            disabled={isSpinning}
-            onClick={handleSpin}
-          >
-            <Dices size={18} aria-hidden="true" />
-            {isSpinning ? t.spinning : t.spinBtn}
-          </button>
+          {subTab === 'wheel' ? (
+            <>
+              <div className="wonder-wheel-glow">
+                {/* Pin doré en haut à 12h */}
+                <svg
+                  width="30"
+                  height="38"
+                  viewBox="0 0 30 38"
+                  className="wonder-pointer-pin"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 36 C15 36 3 20 3 12 A12 12 0 1 1 27 12 C27 20 15 36 15 36 Z"
+                    fill="#fde047"
+                    stroke="#713f12"
+                    strokeWidth="2"
+                  />
+                  <circle cx="15" cy="12" r="4" fill="#fffbeb" />
+                </svg>
 
-          {lastWon && (
-            <motion.div
-              role="status"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              style={{
-                marginTop: '1rem',
-                padding: '0.85rem 1rem',
-                borderRadius: 'var(--radius-md)',
-                border: '1px solid var(--accent-gold)',
-                background: 'rgba(250, 204, 21, 0.14)',
-              }}
-            >
-              <div style={{ fontWeight: 800, display: 'flex', justifyContent: 'center', gap: '0.4rem' }}>
-                <Trophy size={18} color="#facc15" aria-hidden="true" />
-                {lastWon.label}
+                <motion.svg
+                  width="340"
+                  height="340"
+                  viewBox="0 0 340 340"
+                  animate={{ rotate: rotation }}
+                  transition={
+                    reducedMotion
+                      ? { duration: 0.05 }
+                      : { duration: turboMode ? 0.5 : 2.4, ease: [0.16, 0.88, 0.22, 1] }
+                  }
+                  role="img"
+                  aria-label="Roue lumineuse à 12 lots avec probabilités transparentes"
+                >
+                  <defs>
+                    <linearGradient id="rimNeon" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#f472b6" />
+                      <stop offset="50%" stopColor="#c084fc" />
+                      <stop offset="100%" stopColor="#38bdf8" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Anneau extérieur néon */}
+                  <circle cx="170" cy="170" r="164" fill="#1e103c" stroke="url(#rimNeon)" strokeWidth="6" />
+
+                  {segments.map(({ slice, startAngle, endAngle, midAngle }) => {
+                    const textPos = polarToCartesian(170, 170, 102, midAngle);
+                    const iconPos = polarToCartesian(170, 170, 134, midAngle);
+                    const pegPos = polarToCartesian(170, 170, 155, startAngle);
+                    return (
+                      <g key={slice.id}>
+                        <path
+                          d={describeArc(170, 170, 152, startAngle, endAngle)}
+                          fill={slice.color}
+                          stroke="rgba(255,255,255,0.28)"
+                          strokeWidth="1.5"
+                        />
+                        <text
+                          x={textPos.x}
+                          y={textPos.y}
+                          fill="#ffffff"
+                          fontSize="8.8"
+                          fontWeight="800"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                          transform={`rotate(${midAngle - 90}, ${textPos.x}, ${textPos.y})`}
+                        >
+                          {slice.shortLabel}
+                        </text>
+                        <text
+                          x={iconPos.x}
+                          y={iconPos.y}
+                          fontSize="14"
+                          textAnchor="middle"
+                          dominantBaseline="middle"
+                        >
+                          {slice.icon}
+                        </text>
+                        <circle cx={pegPos.x} cy={pegPos.y} r="3.2" fill="#fde047" />
+                      </g>
+                    );
+                  })}
+                </motion.svg>
+
+                {/* Bouton central doré SPIN */}
+                <button
+                  type="button"
+                  className="wonder-spin-hub"
+                  disabled={isSpinning}
+                  onClick={triggerSpin}
+                  aria-label="Lancer la roulette"
+                >
+                  <span style={{ fontSize: '1.05rem', letterSpacing: '0.04em' }}>
+                    {isSpinning ? '...' : 'SPIN'}
+                  </span>
+                  <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>
+                    x{Math.max(1, bonusSpins)}
+                  </span>
+                </button>
               </div>
-              {lastWon.challengePrompt && (
-                <div style={{ marginTop: '0.45rem', fontSize: '0.86rem' }}>
-                  {lastWon.challengePrompt}{' '}
-                  {onOpenCards && (
-                    <button type="button" className="level-chip" onClick={onOpenCards}>
-                      Aller aux Cartes Mystères
-                    </button>
+
+              {/* Boutons AUTO SPIN & TURBO MODE */}
+              <div className="wonder-bottom-controls">
+                <button
+                  type="button"
+                  className={`wonder-ctrl-btn ${autoSpin ? 'wonder-ctrl-btn--active' : ''}`}
+                  aria-pressed={autoSpin}
+                  onClick={() => setAutoSpin((p) => !p)}
+                >
+                  {autoSpin ? 'AUTO SPIN : ON' : 'AUTO SPIN'}
+                </button>
+                <button
+                  type="button"
+                  className={`wonder-ctrl-btn ${turboMode ? 'wonder-ctrl-btn--active' : ''}`}
+                  aria-pressed={turboMode}
+                  onClick={() => setTurboMode((p) => !p)}
+                >
+                  <Zap size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} aria-hidden="true" />
+                  {turboMode ? 'TURBO : ON' : 'TURBO MODE'}
+                </button>
+              </div>
+
+              {lastWon && (
+                <motion.div
+                  role="status"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  style={{
+                    width: '100%',
+                    padding: '0.75rem 1rem',
+                    borderRadius: '12px',
+                    border: '1px solid #f472b6',
+                    background: 'rgba(219, 39, 119, 0.16)',
+                    textAlign: 'center',
+                  }}
+                >
+                  <div style={{ fontWeight: 800 }}>
+                    {lastWon.icon} {lastWon.label} (+{lastWon.tokensDelta} jetons • +{lastWon.xpDelta} XP)
+                  </div>
+                  {lastWon.challengePrompt && (
+                    <div style={{ marginTop: '0.35rem', fontSize: '0.82rem' }}>
+                      {lastWon.challengePrompt}{' '}
+                      {onOpenCards && (
+                        <button type="button" className="level-chip" onClick={onOpenCards}>
+                          Ouvrir Cartes Mystères
+                        </button>
+                      )}
+                    </div>
                   )}
+                </motion.div>
+              )}
+            </>
+          ) : (
+            <div style={{ textAlign: 'center', padding: '2.5rem 1rem', display: 'grid', gap: '1rem', justifyItems: 'center' }}>
+              <div style={{ fontSize: '4rem' }} aria-hidden="true">
+                🧰
+              </div>
+              <h3 style={{ margin: 0 }}>Coffres Mystères disponibles : {chestsCount}</h3>
+              <p style={{ margin: 0, maxWidth: '380px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                Ouvrez vos coffres gagnés sur la Wonder Wheel pour obtenir de gros bonus de Jetons,
+                d’XP et des médailles de maîtrise !
+              </p>
+              <button
+                type="button"
+                className="btn-pink-cta"
+                disabled={chestsCount <= 0}
+                onClick={handleOpenChest}
+              >
+                {chestsCount > 0 ? 'Ouvrir un Coffre Mystère' : 'Gagnez un coffre sur la roue !'}
+              </button>
+              {chestOpenedReward && (
+                <div className="card-tip-box" role="status">
+                  {chestOpenedReward}
                 </div>
               )}
-            </motion.div>
+            </div>
           )}
         </section>
 
-        {/* Probabilités transparentes + Historique */}
+        {/* COLONNE DROITE : RÉSULTATS & BADGE RESULT */}
         <div style={{ display: 'grid', gap: '1rem' }}>
-          <section className="ergo-surface-card" aria-label="Tableau des probabilités de la roulette">
-            <h3 className="panel-section-title">
-              <Sparkles size={17} aria-hidden="true" />
-              {t.probLabel}s transparentes ({pack.tokenLabel})
+          <section className="wonder-side-card" aria-label="Résultats récents">
+            <h3 className="wonder-side-title">
+              <span>Résultats tirages</span>
+              <Trophy size={15} color="#facc15" aria-hidden="true" />
             </h3>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.45rem' }}>
-              {WHEEL_SLICES.map((s) => (
-                <li
-                  key={s.id}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    padding: '0.45rem 0.65rem',
-                    borderRadius: '8px',
-                    border:
-                      s.id === aiRecommendedSlice.id
-                        ? '1px solid var(--accent-gold)'
-                        : '1px solid var(--border-subtle)',
-                    background: 'var(--surface-soft)',
-                    fontSize: '0.84rem',
-                  }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        width: 12,
-                        height: 12,
-                        borderRadius: 99,
-                        background: s.color,
-                        display: 'inline-block',
-                      }}
-                    />
-                    {s.label}
-                  </span>
-                  <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-gold)' }}>
-                    {s.probability}%
-                  </strong>
-                </li>
-              ))}
-            </ul>
-          </section>
 
-          <section className="ergo-surface-card" aria-label={t.historyTitle}>
-            <h3 className="panel-section-title">
-              <History size={17} aria-hidden="true" />
-              {t.historyTitle}
-            </h3>
             {spinHistory.length === 0 ? (
-              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.86rem' }}>
-                {t.emptyHistory}
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                Cliquez sur le bouton central <strong>SPIN</strong> pour lancer votre premier tour !
               </p>
             ) : (
-              <ul className="ergo-history-list">
-                {spinHistory.slice(0, 5).map((entry) => (
-                  <li key={entry.id} className="ergo-history-item">
+              <div>
+                {spinHistory.slice(0, 6).map((entry) => (
+                  <div key={entry.id} className="wonder-result-row">
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{entry.sliceLabel}</div>
-                      <small style={{ color: 'var(--text-muted)' }}>
-                        {entry.timestamp} • {entry.probabilityPercent}%
-                      </small>
+                      <div style={{ fontWeight: 800, color: '#f8fafc' }}>{entry.sliceLabel}</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                        Probabilité : {entry.probabilityPercent}%
+                      </div>
                     </div>
-                    <strong style={{ color: 'var(--accent-emerald)', fontSize: '0.82rem' }}>
-                      {entry.rewardText}
-                    </strong>
-                  </li>
+                    <div style={{ textAlign: 'right' }}>
+                      <div style={{ fontWeight: 800, color: '#34d399' }}>{entry.rewardText}</div>
+                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                        {entry.timestamp}
+                      </div>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </div>
             )}
+          </section>
+
+          <section className="wonder-side-card" aria-label="Progression badges roulette">
+            <h3 className="wonder-side-title">
+              <span>Résultat Badges ({wheelMedals}/8)</span>
+              <button
+                type="button"
+                className="btn-ghost"
+                style={{ minHeight: 28, padding: '0 6px' }}
+                aria-label="Information sur les médailles roulette"
+                onClick={() => setShowBadgeInfo((p) => !p)}
+              >
+                <Info size={14} aria-hidden="true" />
+              </button>
+            </h3>
+
+            {showBadgeInfo && (
+              <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: '0 0 0.6rem' }}>
+                Obtenez 8 médailles en tombant sur « Badge », « Jackpot » ou en ouvrant des Coffres !
+              </p>
+            )}
+
+            <div className="wonder-medal-row">
+              {Array.from({ length: 8 }).map((_, idx) => {
+                const won = idx < wheelMedals;
+                return (
+                  <div
+                    key={idx}
+                    className={`wonder-medal ${won ? 'wonder-medal--won' : ''}`}
+                    title={won ? `Médaille #${idx + 1} débloquée` : `Médaille #${idx + 1} à débloquer`}
+                  >
+                    <Award size={14} color={won ? '#e9d5ff' : '#94a3b8'} aria-hidden="true" />
+                  </div>
+                );
+              })}
+            </div>
           </section>
         </div>
       </div>

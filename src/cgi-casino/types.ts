@@ -106,7 +106,16 @@ export interface SynergyBonus {
   cardIds: string[];
 }
 
-export type AppTab = 'profile' | 'cards' | 'roulette' | 'leaderboard' | 'assistant' | 'collection';
+export type AppTab =
+  | 'profile'
+  | 'roulette'
+  | 'cards'
+  | 'leaderboard'
+  | 'challenges'
+  | 'stats'
+  | 'assistant'
+  | 'settings'
+  | 'collection';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -160,6 +169,12 @@ export interface CasinoEvent {
 
 export interface CasinoDeckHubProps {
   pack: DeckPack;
+  /** Liste optionnelle des packs thématiques pour le sélecteur dans Paramètres */
+  availablePacks?: DeckPack[];
+  /** Callback de changement de pack thématique */
+  onSelectPack?: (packId: string) => void;
+  /** Callback pour importer un JSON personnalisé */
+  onImportCustomPack?: (pack: DeckPack) => void;
   /** Clé API Gemini optionnelle si fournie par l'application hôte */
   geminiApiKey?: string;
   /** Jetons initiaux (aucun argent réel) */
